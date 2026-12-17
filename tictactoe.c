@@ -13,7 +13,6 @@
     void drawer();
     void initializer();
     void checker();
-    int playagain();
     int welcome();
     void name();
     void turner();
@@ -37,19 +36,20 @@ int main(){
 
 
 int welcome(){
-    char doyou= ' ';
+    
     puts("#####################-----------HELLO WELCOME TO THE GAME--------------####################");
     puts("\t\t\t This is a tic tac toe");
+    restart:
+    char doyou= ' ';
     puts("\t Do you want to start the game?  [Y/N]");
-    doyou=getchar();
-    if(doyou='Y'){
+    scanf("%c",&doyou);
+    
+    if(doyou=='Y'){
         name();
         system("clear");
         initializer();
-
-        
         turner();
-        playagain();
+        goto restart;
 
 
     }
@@ -175,7 +175,7 @@ int isthatawin(){
         //row for a
         if(a[i][j]=='X' && a[i][j+1]=='X'&& a[i][j+2]=='X'){
             system("clear");
-            printf("%s won!!!!!!!!!",playera);
+            printf("%s won!!!!!!!!!\n",playera);
             
             return 4;
             
@@ -185,7 +185,7 @@ int isthatawin(){
         //row for b
         if(a[i][j]=='O'&& a[i][j+1]=='O'&& a[i][j+2]=='O'){
             system("clear");
-            printf("%s won!!!!!!!!!",playerb);
+            printf("%s won!!!!!!!!!\n",playerb);
             
             return 4;
 
@@ -194,7 +194,7 @@ int isthatawin(){
         //column for a
         if(a[j][i]=='X'&& a[j+1][i]=='X'&& a[j+2][i]=='X'){
             system("clear");
-            printf("%s won!!!!!!!!!",playera);
+            printf("%s won!!!!!!!!!\n",playera);
             
             return 4;
 
@@ -203,7 +203,7 @@ int isthatawin(){
         //column for b
         if(a[j][i]=='O'&& a[j+1][i]=='O'&& a[j+2][i]=='O'){
             system("clear");
-            printf("%s won!!!!!!!!!",playerb);
+            printf("%s won!!!!!!!!!\n",playerb);
             
             return 4;
 
@@ -216,7 +216,7 @@ int isthatawin(){
     
     if(a[0][0]=='X' && a[2][2]=='X' && a[1][1]=='X'){
         system("clear");
-        printf("%s won!!!!!!!!",playera);
+        printf("%s won!!!!!!!!\n",playera);
 
         return 4;
 
@@ -224,7 +224,7 @@ int isthatawin(){
 
 
     if(a[0][0]=='O' && a[1][1]=='O' && a[2][2]=='O'){
-        printf("%s won!!!!!!!!",playerb);
+        printf("%s won!!!!!!!!\n",playerb);
         playagain();
         return 4;
 
@@ -236,7 +236,7 @@ int isthatawin(){
 
     if(a[0][2]=='X'&& a[1][1]=='X'&& a[2][0]=='X'){
         system("clear");
-        printf("%s won!!!!!!!!",playera);
+        printf("%s won!!!!!!!!\n",playera);
         
         return 4;
     
@@ -245,7 +245,7 @@ int isthatawin(){
 
     if(a[0][2]=='O' && a[1][1]=='O'&& a[2][0]=='O'){
         system("clear");
-        printf("%s won!!!!!!!!",playerb);
+        printf("%s won!!!!!!!!\n",playerb);
         
         return 4;
     
@@ -266,38 +266,26 @@ int isthatawin(){
     }
     if(u==9){
         system("clear");
-        puts("No one won. The game was a draw");
+        puts("No one won. The game was a draw\n");
         
         return 4;
         
 
     }
-    drawer();
+    else{
+        
+        drawer();
+    }
+
 }
 
 
 
- int playagain(){
-        char yn;
-        puts("Do you want to play again? [y/n]");
-        scanf("%c",&yn);
-
-
-        if(yn=='y'){
-            system("clear");
-            welcome();
-        }
-
-
-        else{
-            return 0;
-        }
-
-    }
 
 
 
-//shall be called evverytime a player makes a move
+
+//shall be called everytime a player makes a move
 void drawer(){
     
     
